@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 18th Birthday, Dimas Sayang! 🎉❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #4b0d2d 0%, #1c0513 55%, #0c0208 100%);
+      color: #fff6fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .floating-item {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+    .card {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 182, 213, 0.32);
+      backdrop-filter: blur(14px);
+      border-radius: 26px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+      z-index: 2;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 105, 180, 0.22);
+      border: 1px solid rgba(255, 165, 210, 0.45);
+      color: #ffc8e5;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .music-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 200, 225, 0.35);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .music-btn:hover { background: rgba(255, 110, 175, 0.3); }
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #ff5ca2, #ffd166);
+      transition: width 0.35s ease;
+    }
+    h1 {
+      font-size: 25px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: #ffa6d0;
+    }
+    p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #f9e7f0;
+      margin-bottom: 14px;
+    }
+    .btn {
+      background: linear-gradient(135deg, #ff4791, #ff85b3);
+      color: #fff;
+      border: none;
+      border-radius: 15px;
+      padding: 13px 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(255, 71, 145, 0.3);
+    }
+    .btn:hover { transform: translateY(-1px) scale(1.02); }
+    .btn:active { transform: scale(0.98); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 13px;
+      padding: 10px 14px;
+      margin-top: 8px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .hidden { display: none; }
+
+    /* Tic Tac Toe */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 285px;
+      margin: 14px auto;
+    }
+    .cell {
+      aspect-ratio: 1 / 1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 180, 215, 0.35);
+      border-radius: 16px;
+      font-size: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .cell:hover { background: rgba(255, 110, 175, 0.22); transform: scale(1.03); }
+    .cell.win { background: rgba(255, 215, 100, 0.28); border-color: #ffd166; }
+    .status {
+      min-height: 24px;
+      font-size: 14px;
+      color: #ffd5ea;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    /* Quiz & Catch */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin: 14px 0;
+      text-align: left;
+    }
+    .opt-btn {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 180, 215, 0.3);
+      color: #fff5f9;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .opt-btn:hover { background: rgba(255, 105, 180, 0.24); transform: translateX(3px); }
+
+    .catch-area {
+      position: relative;
+      height: 220px;
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px dashed rgba(255, 180, 215, 0.35);
+      border-radius: 18px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    .target-heart {
+      position: absolute;
+      font-size: 32px;
+      cursor: pointer;
+      user-select: none;
+      transition: top 0.2s ease, left 0.2s ease, transform 0.12s ease;
+    }
+    .target-heart:active { transform: scale(1.3); }
+
+    /* Letter & Reasons */
+    .cake-box { font-size: 56px; margin: 8px 0 6px; }
+    .letter {
+      text-align: left;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 180, 215, 0.2);
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: #fff2f7;
+      white-space: pre-line;
+      min-height: 170px;
+      margin-bottom: 12px;
+    }
+    .reasons-box {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #ffe2f0;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reaction {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #ffc2e2;
+      min-height: 24px;
+      font-weight: 600;
+    }
+
+    /* Kotak Pesan Masuk ke Fira */
+    .inbox-card {
+      margin-top: 18px;
+      text-align: left;
+      background: rgba(15, 3, 10, 0.52);
+      border: 1px solid rgba(255, 165, 210, 0.35);
+      border-radius: 20px;
+      padding: 16px;
+    }
+    .inbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .inbox-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffb3d9;
+    }
+    .notif-pill {
+      background: #ff4791;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .chat-feed {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    .msg-bubble {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 15px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      animation: popIn 0.25s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .msg-from-fira {
+      align-self: flex-end;
+      background: rgba(255, 105, 180, 0.25);
+      border: 1px solid rgba(255, 175, 215, 0.35);
+      color: #ffe8f3;
+    }
+    .msg-from-dimas {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 220, 238, 0.28);
+      color: #ffffff;
+    }
+    .msg-meta {
+      font-size: 11px;
+      opacity: 0.78;
+      margin-bottom: 3px;
+      font-weight: 700;
+    }
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 185, 220, 0.3);
+      color: #ffd9ec;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chip:hover { background: rgba(255, 105, 180, 0.28); }
+    .compose-row {
+      display: flex;
+      gap: 8px;
+    }
+    .msg-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 185, 220, 0.35);
+      border-radius: 13px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .msg-input::placeholder { color: rgba(255, 225, 240, 0.55); }
+    .msg-input:focus { border-color: #ff7eb6; }
+
+    .confetti-burst {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      font-size: 20px;
+      animation: confettiFall 2.4s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-hearts" id="bg-hearts"></div>
+  <div class="confetti-burst" id="confetti"></div>
+
+  <div class="card">
+    <div class="top-bar">
+      <div class="badge" id="step-badge">STAGE 1 / 4 • FIRA &amp; DIMAS</div>
+      <button class="music-btn" id="music-toggle" onclick="toggleMusic()">🎵 Lagu: OFF (Klik)</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- STAGE 1: Pembuka -->
+    <div id="stage-1">
+      <div class="cake-box">🎂✨1️⃣8️⃣</div>
+      <h1>Halo, Dimas Sayang!</h1>
+      <p>
+        Selamat ulang tahun ke-18 ya, ganteng/manis/ngeselinnya <strong>Fira</strong>! 🥳<br/>
+        Mainin dulu game-nya: ada <strong>Tic-Tac-Toe</strong>, <strong>Kuis Bucin</strong>,
+        <strong>Tangkap Hati</strong>, terus buka <strong>Surat dari Fira</strong> dan
+        kirim pesan balik yang langsung masuk ke kotak masuk Fira! 💌
+      </p>
+      <button class="btn" onclick="goStage(2); playTone(523.25, 0.14);">Mulai Petualangan Ultah 💖</button>
+    </div>
+
+    <!-- STAGE 2: Tic-Tac-Toe -->
+    <div id="stage-2" class="hidden">
+      <h1>Game 1: Tic-Tac-Toe</h1>
+      <p>Dimas (❤️) vs Fira (😘). Menangin atau seri ronde ini buat lanjut ke kuis ya!</p>
+      <div class="status" id="ttt-status">Giliran Dimas (❤️) jalan duluan!</div>
+      <div class="board" id="ttt-board"></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="resetTTT()">Ulangi Ronde</button>
+        <button class="btn btn-ghost" onclick="goStage(3)">Skip ke Kuis ➡️</button>
+      </div>
+    </div>
+
+    <!-- STAGE 3: Kuis Lucu + Tangkap Hati -->
+    <div id="stage-3" class="hidden">
+      <div id="quiz-box">
+        <h1>Game 2: Kuis Kilat 18+</h1>
+        <p id="quiz-question"></p>
+        <div class="quiz-grid" id="quiz-options"></div>
+        <div class="status" id="quiz-feedback"></div>
+      </div>
+
+      <div id="catch-box" class="hidden">
+        <h1>Game 3: Tangkap 5 Hati Buat Fira!</h1>
+        <p>Tap hati yang lompat-lompat sampai terkumpul <strong>5/5</strong> biar surat dari Fira kebuka!</p>
+        <div class="status" id="catch-score">Terkumpul: 0 / 5 ❤️</div>
+        <div class="catch-area" id="catch-area">
+          <div class="target-heart" id="target-heart" onclick="catchHeart()">💘</div>
+        </div>
+        <button class="btn btn-ghost" onclick="goStage(4)">Buka Surat Fira Sekarang 💌</button>
+      </div>
+    </div>
+
+    <!-- STAGE 4: Surat Fira, Alasan Sayang, Tiup Lilin & Pesan Masuk ke Fira -->
+    <div id="stage-4" class="hidden">
+      <div class="cake-box" id="cake-visual">🎂🕯️1️⃣8️⃣</div>
+      <h1>Happy 18th Birthday, Dimas!</h1>
+      <div class="letter" id="letter-box"></div>
+
+      <p style="margin-bottom: 6px; font-weight: 700; color: #ffc8e5;">
+        Alasan Random Kenapa Fira Sayang Dimas:
+      </p>
+      <div class="reasons-box" id="reason-box">
+        Klik tombol di bawah buat intip alasan ke-1 ✨
+      </div>
+      <button class="btn btn-ghost" onclick="nextReason()">🎲 Ganti Alasan Lucu / Romantis</button>
+
+      <div class="btn-row" style="margin-top: 14px;">
+        <button class="btn" onclick="blowCandle()">🕯️ Tiup Lilin 18 &amp; Peluk Fira</button>
+        <button class="btn btn-ghost" onclick="sendKiss()">💋 Minta Cium Jauh ke Fira</button>
+        <button class="btn btn-ghost" onclick="goStage(1)">🔄 Main Dari Awal</button>
+      </div>
+      <div class="reaction" id="final-reaction"></div>
+
+      <!-- KOTAK PESAN MASUK KE FIRA -->
+      <div class="inbox-card">
+        <div class="inbox-header">
+          <div class="inbox-title">📥 Pesan Masuk ke Fira</div>
+          <div class="notif-pill" id="msg-count">1 Pesan</div>
+        </div>
+        <p style="font-size: 12.5px; color: #f6d5e6; margin-bottom: 10px;">
+          Ketik balasan/ucapan dari <strong>Dimas</strong> di bawah—begitu dikirim, pesannya langsung masuk ke kotak pesan <strong>Fira</strong> di sini!
+        </p>
+
+        <div class="chat-feed" id="chat-feed"></div>
+
+        <div class="quick-chips">
+          <button class="chip" onclick="fillPreset('Makasih banyak ya Fira sayang, kado ultah ke-18 paling seru! 🥰')">"Makasih Fira sayang..."</button>
+          <button class="chip" onclick="fillPreset('Love you more Fira! Jangan ngambek-ngambek lagi ya 😘❤️')">"Love you more Fira!"</button>
+          <button class="chip" onclick="fillPreset('Awas ya kalau minta traktirnya kebanyakan 😜🍦')">"Awas minta traktir..."</button>
+        </div>
+
+        <div class="compose-row">
+          <input
+            type="text"
+            id="dimas-msg-input"
+            class="msg-input"
+            placeholder="Tulis pesan dari Dimas buat Fira..."
+            onkeydown="if(event.key==='Enter') sendMessageToFira()"
+          />
+          <button class="btn" style="padding: 10px 15px; font-size: 13.5px;" onclick="sendMessageToFira()">Kirim 📩</button>
+        </div>
+
+        <div class="btn-row" style="justify-content: space-between; margin-top: 10px;">
+          <button class="btn btn-ghost" style="margin-top:0; font-size:12px; padding:7px 11px;" onclick="copyLatestMessage()">📋 Salin Pesan Terakhir</button>
+          <button class="btn btn-ghost" style="margin-top:0; font-size:12px; padding:7px 11px;" onclick="clearMessages()">🗑️ Reset Chat</button>
+        </div>
+        <div class="reaction" id="inbox-status" style="font-size: 12.5px; margin-top: 6px; min-height: 18px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- BACKGROUND HEARTS ---
+    const bgContainer = document.getElementById("bg-hearts");
+    const bgEmojis = ["❤️", "💖", "🎈", "✨", "🥳", "💕", "🎂"];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement("span");
+      span.className = "floating-item";
+      span.textContent = bgEmojis[i % bgEmojis.length];
+      span.style.left = Math.random() * 100 + "%";
+      span.style.animationDuration = (7 + Math.random() * 7) + "s";
+      span.style.animationDelay = (Math.random() * 6) + "s";
+      span.style.fontSize = (16 + Math.random() * 14) + "px";
+      bgContainer.appendChild(span);
+    }
+
+    // --- MELODY PLAYER ---
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyTimer = null;
+    let noteIndex = 0;
+
+    const notes = [
+      { f: 523.25, d: 0.28 }, { f: 523.25, d: 0.28 }, { f: 587.33, d: 0.45 }, { f: 523.25, d: 0.45 },
+      { f: 698.46, d: 0.45 }, { f: 659.25, d: 0.8 },
+      { f: 523.25, d: 0.28 }, { f: 523.25, d: 0.28 }, { f: 587.33, d: 0.45 }, { f: 523.25, d: 0.45 },
+      { f: 783.99, d: 0.45 }, { f: 698.46, d: 0.8 },
+      { f: 523.25, d: 0.28 }, { f: 523.25, d: 0.28 }, { f: 1046.5, d: 0.45 }, { f: 880.0, d: 0.45 },
+      { f: 698.46, d: 0.45 }, { f: 659.25, d: 0.45 }, { f: 587.33, d: 0.75 },
+      { f: 932.33, d: 0.28 }, { f: 932.33, d: 0.28 }, { f: 880.0, d: 0.45 }, { f: 698.46, d: 0.45 },
+      { f: 783.99, d: 0.45 }, { f: 698.46, d: 0.9 }
+    ];
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration) {
+      ensureAudio();
+      if (!audioCtx || !freq) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function scheduleNextNote() {
+      if (!musicPlaying) return;
+      const n = notes[noteIndex % notes.length];
+      playTone(n.f, n.d);
+      noteIndex++;
+      melodyTimer = setTimeout(scheduleNextNote, n.d * 1000 + 50);
+    }
+
+    function toggleMusic() {
+      ensureAudio();
+      const btn = document.getElementById("music-toggle");
+      if (!musicPlaying) {
+        musicPlaying = true;
+        btn.textContent = "🎵 Lagu: ON (Klik)";
+        scheduleNextNote();
+      } else {
+        musicPlaying = false;
+        clearTimeout(melodyTimer);
+        btn.textContent = "🎵 Lagu: OFF (Klik)";
+      }
+    }
+
+    // --- STAGE NAVIGATION ---
+    const stageMeta = {
+      1: { badge: "STAGE 1 / 4 • FIRA & DIMAS", pct: "25%" },
+      2: { badge: "STAGE 2 / 4 • TIC-TAC-TOE", pct: "50%" },
+      3: { badge: "STAGE 3 / 4 • MINI GAMES", pct: "75%" },
+      4: { badge: "STAGE 4 / 4 • SURAT FIRA", pct: "100%" }
+    };
+
+    function goStage(num) {
+      if (num > 1 && !musicPlaying) {
+        musicPlaying = true;
+        document.getElementById("music-toggle").textContent = "🎵 Lagu: ON (Klik)";
+        clearTimeout(melodyTimer);
+        scheduleNextNote();
+      }
+      [1, 2, 3, 4].forEach(s => {
+        document.getElementById("stage-" + s).classList.toggle("hidden", s !== num);
+      });
+      document.getElementById("step-badge").textContent = stageMeta[num].badge;
+      document.getElementById("progress-fill").style.width = stageMeta[num].pct;
+
+      if (num === 2) resetTTT();
+      if (num === 3) startQuiz();
+      if (num === 4) {
+        spawnConfetti();
+        typeLetter();
+        renderMessages();
+      }
+    }
+
+    // --- STAGE 2: TIC-TAC-TOE ---
+    const DIMAS = "❤️";
+    const FIRA = "😘";
+    let tttBoard = Array(9).fill("");
+    let tttOver = false;
+    const winCombos = [
+      [0,1,2],[3,4,5],[6,7,8],
+      [0,3,6],[1,4,7],[2,5,8],
+      [0,4,8],[2,4,6]
+    ];
+
+    function resetTTT() {
+      tttBoard = Array(9).fill("");
+      tttOver = false;
+      document.getElementById("ttt-status").textContent = "Giliran Dimas (❤️) jalan duluan!";
+      renderTTT();
+    }
+
+    function checkTTT(b) {
+      for (const line of winCombos) {
+        const [a, c, d] = line;
+        if (b[a] && b[a] === b[c] && b[a] === b[d]) {
+          return { winner: b[a], line };
+        }
+      }
+      if (b.every(x => x !== "")) return { winner: "DRAW", line: [] };
+      return null;
+    }
+
+    function renderTTT(winLine = []) {
+      const el = document.getElementById("ttt-board");
+      el.innerHTML = "";
+      tttBoard.forEach((val, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "cell" + (winLine.includes(idx) ? " win" : "");
+        btn.textContent = val;
+        btn.onclick = () => playerTTT(idx);
+        el.appendChild(btn);
+      });
+    }
+
+    function playerTTT(idx) {
+      if (tttOver || tttBoard[idx] !== "") return;
+      tttBoard[idx] = DIMAS;
+      playTone(659.25, 0.1);
+      const res = checkTTT(tttBoard);
+      if (res) {
+        finishTTT(res);
+        return;
+      }
+      renderTTT();
+      document.getElementById("ttt-status").textContent = "Fira (😘) mikir dulu ya...";
+      setTimeout(botTTT, 350);
+    }
+
+    function botTTT() {
+      if (tttOver) return;
+      const empty = tttBoard.map((v, i) => (v === "" ? i : null)).filter(v => v !== null);
+      if (!empty.length) return;
+      const pick = empty[Math.floor(Math.random() * empty.length)];
+      tttBoard[pick] = FIRA;
+      playTone(440, 0.1);
+      const res = checkTTT(tttBoard);
+      if (res) {
+        finishTTT(res);
+      } else {
+        renderTTT();
+        document.getElementById("ttt-status").textContent = "Sekarang giliran Dimas (❤️)!";
+      }
+    }
+
+    function finishTTT(res) {
+      tttOver = true;
+      renderTTT(res.line);
+      if (res.winner === DIMAS) {
+        document.getElementById("ttt-status").textContent = "Widih Dimas menang! Lanjut ke kuis ya...";
+        setTimeout(() => goStage(3), 850);
+      } else if (res.winner === "DRAW") {
+        document.getElementById("ttt-status").textContent = "Seri nih! Lanjut ke kuis ya...";
+        setTimeout(() => goStage(3), 850);
+      } else {
+        document.getElementById("ttt-status").textContent = "Wkwk Fira duluan! Coba lagi atau klik Skip ke Kuis 😘";
+      }
+    }
+
+    // --- STAGE 3: QUIZ + CATCH HEART ---
+    const quizData = [
+      {
+        q: "1. Udah resmi 18 tahun nih, Dimas harus makin...",
+        opts: [
+          "Makin sayang sama Fira & makin peka dong 😌",
+          "Makin banyak ngambeknya (nggak boleh ya!)",
+          "Makin lupa makan & tidur (awas ya!)"
+        ],
+        reply: "Bener banget! Nomor satu wajib hukumnya buat Fira 🥰"
+      },
+      {
+        q: "2. Kalau Fira lagi ngambek tiba-tiba, jurus paling ampuh Dimas apa?",
+        opts: [
+          "Bujuk pakai kata manis + ajak jajan enak 🍦",
+          "Ikutan diem terus pura-pura tidur 😴",
+          "Nanya 'kamu kenapa?' pakai nada datar 🙄"
+        ],
+        reply: "Catet ya: jajan enak + bujukan manis buat Fira selalu manjur! 😋"
+      }
+    ];
+    let qIdx = 0;
+
+    function startQuiz() {
+      qIdx = 0;
+      document.getElementById("quiz-box").classList.remove("hidden");
+      document.getElementById("catch-box").classList.add("hidden");
+      document.getElementById("quiz-feedback").textContent = "";
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = quizData[qIdx];
+      document.getElementById("quiz-question").textContent = item.q;
+      const optBox = document.getElementById("quiz-options");
+      optBox.innerHTML = "";
+      item.opts.forEach(text => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = text;
+        b.onclick = () => {
+          playTone(783.99, 0.12);
+          document.getElementById("quiz-feedback").textContent = item.reply;
+          qIdx++;
+          if (qIdx < quizData.length) {
+            setTimeout(() => {
+              document.getElementById("quiz-feedback").textContent = "";
+              renderQuestion();
+            }, 950);
+          } else {
+            setTimeout(startCatchGame, 950);
+          }
+        };
+        optBox.appendChild(b);
+      });
+    }
+
+    let caught = 0;
+    let moveHeartTimer = null;
+
+    function startCatchGame() {
+      caught = 0;
+      document.getElementById("quiz-box").classList.add("hidden");
+      document.getElementById("catch-box").classList.remove("hidden");
+      document.getElementById("catch-score").textContent = "Terkumpul: 0 / 5 ❤️";
+      moveHeartRandomly();
+      clearInterval(moveHeartTimer);
+      moveHeartTimer = setInterval(moveHeartRandomly, 780);
+    }
+
+    function moveHeartRandomly() {
+      const area = document.getElementById("catch-area");
+      const heart = document.getElementById("target-heart");
+      if (!area || !heart) return;
+      const maxX = Math.max(10, area.clientWidth - 46);
+      const maxY = Math.max(10, area.clientHeight - 46);
+      heart.style.left = Math.floor(Math.random() * maxX) + "px";
+      heart.style.top = Math.floor(Math.random() * maxY) + "px";
+    }
+
+    function catchHeart() {
+      caught++;
+      playTone(880, 0.1);
+      document.getElementById("catch-score").textContent = `Terkumpul: ${caught} / 5 ❤️`;
+      moveHeartRandomly();
+      if (caught >= 5) {
+        clearInterval(moveHeartTimer);
+        document.getElementById("catch-score").textContent = "Yey lengkap 5/5! Membuka surat dari Fira...";
+        setTimeout(() => goStage(4), 750);
+      }
+    }
+
+    // --- STAGE 4: LETTER FROM FIRA, REASONS & CANDLE ---
+    const fullLetter =
+`Happy 18th birthday, Dimas sayang! 🥳🎂❤️
+
+Nggak kerasa ya, sekarang kamu udah resmi masuk kepala 18. Umur boleh makin dewasa, tapi tolong jangan pernah hilang sisi kocak, receh, sama manja kamu ke Fira ya!
+
+Makasih banyak udah selalu ada buat Fira—baik pas hari lagi cerah-cerahnya maupun pas lagi capek dan banyak pikiran. Kamu selalu punya cara sendiri buat bikin Fira senyum lagi, walau kadang tingkahmu bikin geleng-geleng kepala juga sih 😌💕
+
+Di usia 18 ini, Fira doain semua impian dan rencana kamu dimudahkan jalannya, rezekinya lancar, dikelilingi hal-hal baik, sehat terus, dan makin sayang sama Fira pastinya.
+
+Selamat ulang tahun ke-18, Dimas sayang. Fira bangga banget sama kamu, dan Fira bakal terus di sini nemenin langkahmu. I love you so much! 🥰✨
+
+— Dari pacarmu, Fira 💖`;
+
+    const reasons = [
+      "1. Suara ketawa atau celotehanmu yang random selalu bikin Fira ikut senyum.",
+      "2. Walau kadang ngeselin dikit, perhatian kecilmu selalu bikin Fira merasa disayang.",
+      "3. Ngobrol sama kamu nggak pernah kehabisan topik—dari hal serius sampai nggak penting.",
+      "4. Kamu bikin hari-hari Fira yang biasa jadi jauh lebih hangat dan berwarna.",
+      "5. Karena kamu ya kamu—nggak ada duanya di mata Fira 💖"
+    ];
+    let reasonIdx = 0;
+
+    let typeInterval = null;
+    function typeLetter() {
+      clearInterval(typeInterval);
+      const box = document.getElementById("letter-box");
+      box.textContent = "";
+      document.getElementById("cake-visual").textContent = "🎂🕯️1️⃣8️⃣";
+      document.getElementById("final-reaction").textContent = "";
+      let i = 0;
+      typeInterval = setInterval(() => {
+        box.textContent += fullLetter[i];
+        i++;
+        if (i >= fullLetter.length) clearInterval(typeInterval);
+      }, 20);
+    }
+
+    function nextReason() {
+      playTone(587.33, 0.12);
+      document.getElementById("reason-box").textContent = reasons[reasonIdx % reasons.length];
+      reasonIdx++;
+    }
+
+    function blowCandle() {
+      playTone(1046.5, 0.25);
+      spawnConfetti();
+      document.getElementById("cake-visual").textContent = "🎂✨1️⃣8️⃣";
+      document.getElementById("final-reaction").textContent =
+        "Fuuuhh! Lilin ke-18 udah padam — semoga wish Dimas terkabul & peluk erat dari Fira! 🤗❤️";
+    }
+
+    function sendKiss() {
+      playTone(783.99, 0.18);
+      document.getElementById("final-reaction").textContent =
+        "Muachh! Cium & sayang jauh dari Fira spesial buat ulang tahun ke-18 Dimas 😘💋";
+    }
+
+    // --- KOTAK PESAN MASUK KE FIRA ---
+    const STORAGE_KEY = "fira_dimas_18th_messages_v1";
+
+    function getDefaultMessages() {
+      const nowTime = getFormattedTime();
+      return [
+        {
+          sender: "fira",
+          label: "Fira (Pengirim)",
+          text: "Happy 18th birthday Dimas! Kalau udah baca ini, kirim pesan balasan ke sini ya—nanti langsung masuk ke Fira 💌",
+          time: nowTime
+        }
+      ];
+    }
+
+    function getFormattedTime() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${hh}:${mm}`;
+    }
+
+    function loadMessages() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultMessages();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : getDefaultMessages();
+      } catch (e) {
+        return getDefaultMessages();
+      }
+    }
+
+    function saveMessages(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function renderMessages() {
+      const list = loadMessages();
+      const feed = document.getElementById("chat-feed");
+      const countBadge = document.getElementById("msg-count");
+      if (!feed) return;
+
+      const dimasCount = list.filter(m => m.sender === "dimas").length;
+      countBadge.textContent = dimasCount > 0
+        ? `${dimasCount} Pesan dari Dimas`
+        : "Menunggu Pesan Dimas";
+
+      feed.innerHTML = "";
+      list.forEach(m => {
+        const bubble = document.createElement("div");
+        bubble.className = "msg-bubble " + (m.sender === "dimas" ? "msg-from-dimas" : "msg-from-fira");
+        bubble.innerHTML = `<div class="msg-meta">${m.label} • ${m.time}</div><div>${escapeHtml(m.text)}</div>`;
+        feed.appendChild(bubble);
+      });
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fillPreset(text) {
+      const input = document.getElementById("dimas-msg-input");
+      input.value = text;
+      input.focus();
+    }
+
+    function sendMessageToFira() {
+      const input = document.getElementById("dimas-msg-input");
+      const statusEl = document.getElementById("inbox-status");
+      const text = input.value.trim();
+      if (!text) {
+        statusEl.textContent = "Tulis dulu pesannya sebelum diklik Kirim ya!";
+        return;
+      }
+
+      const list = loadMessages();
+      const timeNow = getFormattedTime();
+      list.push({
+        sender: "dimas",
+        label: "Dimas ➡️ Masuk ke Fira",
+        text,
+        time: timeNow
+      });
+      saveMessages(list);
+      input.value = "";
+      playTone(880, 0.14);
+      renderMessages();
+      statusEl.textContent = `🔔 Pesan baru dari Dimas masuk ke Fira pukul ${timeNow}!`;
+    }
+
+    function copyLatestMessage() {
+      const list = loadMessages();
+      const statusEl = document.getElementById("inbox-status");
+      const lastDimas = [...list].reverse().find(m => m.sender === "dimas");
+      if (!lastDimas) {
+        statusEl.textContent = "Belum ada pesan dari Dimas yang bisa disalin.";
+        return;
+      }
+      const formatted = `Pesan dari Dimas buat Fira (${lastDimas.time}): "${lastDimas.text}"`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(formatted).then(() => {
+          statusEl.textContent = "📋 Pesan terakhir disalin! Tinggal tempel ke WA Fira.";
+        }).catch(() => {
+          statusEl.textContent = formatted;
+        });
+      } else {
+        statusEl.textContent = formatted;
+      }
+    }
+
+    function clearMessages() {
+      const fresh = getDefaultMessages();
+      saveMessages(fresh);
+      renderMessages();
+      document.getElementById("inbox-status").textContent = "Riwayat pesan direset.";
+    }
+
+    function spawnConfetti() {
+      const wrap = document.getElementById("confetti");
+      const items = ["🎉", "🎊", "💖", "✨", "🥳", "🎂"];
+      for (let i = 0; i < 28; i++) {
+        const c = document.createElement("span");
+        c.className = "confetti-piece";
+        c.textContent = items[i % items.length];
+        c.style.left = Math.random() * 100 + "%";
+        c.style.animationDelay = (Math.random() * 0.6) + "s";
+        wrap.appendChild(c);
+        setTimeout(() => c.remove(), 3100);
+      }
+    }
+  </script>
+</body>
+</html>
